@@ -6,7 +6,7 @@ import arrow from '../../assets/arrow-down.svg';
 import searchwt from '../../assets/search.svg';
 
 
-const Navbar = ({ toggleModal }) => {
+const Navbar = ({ toggleModal, toggleModalSell }) => {
 
     return (
         <div>
@@ -21,7 +21,7 @@ const Navbar = ({ toggleModal }) => {
                         alt="Search"
                         className='absolute top-4 left-2 w-5' />
                     <input
-                        className='w-[50px] sm:w-[150px] md:w-[250px] lg:w-[270px] p-3 pl-8 pr-8 border-solid border-2 rounded-md placeholder:text-ellipsis focus:outline-none focus:border-teal-300'
+                        className='w-[50px] sm:w-[150px] md:w-[250px] lg:w-[270px] p-3 pl-8 pr-8 border-solid border-2 rounded-2xl placeholder:text-ellipsis focus:outline-none focus:border-teal-300'
                         placeholder='Search city, area, or locality...'
                         type="text" />
                     <img
@@ -34,10 +34,10 @@ const Navbar = ({ toggleModal }) => {
                     <input
                         type="text"
                         placeholder='Find Cars, Mobile Phones, and More...'
-                        className='w-full p-3 border-black border-solid border-2 rounded-md placeholder:text-ellipsis focus:outline-none focus:border-teal-300' />
+                        className='w-full p-3 border-black border-solid border-2 rounded-2xl placeholder:text-ellipsis focus:outline-none focus:border-teal-300' />
                     <div
                         style={{ backgroundColor: '#002f34' }}
-                        className='flex justify-center items-center absolute top-0 right-0 h-full rounded-e-md w-12'
+                        className='flex justify-center items-center absolute top-0 right-0 h-full rounded-2xl w-12'
                     >
                         <img
                             src={searchwt}
@@ -46,14 +46,14 @@ const Navbar = ({ toggleModal }) => {
                         />
                     </div>
                 </div>
-                <div className='mx-1 sm:ml-5 sm:mr-5 relative lang'>
+                <div className='mx-1 sm:ml-5 sm:mr-5 relative lang border-black border-solid border-2 rounded-2xl px-6 py-3'>
                     <p className='font-bold mr-3'>English</p>
-                    <img src={arrow} alt="" className='w-5 cursor-pointer' />
+                    <img src={arrow} alt="" className='w-4 cursor-pointer' />
                 </div>
 
-
-
-                <p onClick={toggleModal}>Login</p>
+                <p onClick={toggleModal}>Login {' '} </p>
+                <br />
+                <p onClick={toggleModalSell}>{' '}Sell</p>
             </nav>
         </div>
     );

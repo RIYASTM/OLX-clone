@@ -6,8 +6,19 @@ import love from '../../assets/love.png';
 import avatar from '../../assets/avatar.png';
 import close from '../../assets/close.svg';
 import google from '../../assets/google.png';
+import { signInWithPopup } from 'firebase/auth';
+import { auth, provider } from '../Firebase/Firebase';
 
 const Login = ({ toggleModal, status }) => {
+  const handleClick = async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      console.log('User : ', result.user);
+      toggleModal();
+    } catch (error) {
+      console.error('Google Login Error:', error.code, error.message);
+    }
+  };
   return (
     <div>
       <Modal
@@ -17,7 +28,7 @@ const Login = ({ toggleModal, status }) => {
             'inner': 'relative flex max-h-[90dvh] flex-col rounded-lg bg-white shadow dark:bg-gray-700'
           },
         }}
-        className='bg-black rounder-none'
+        className='bg-black rounded-none'
         position={'center'}
         size='md'
         popup={true}
@@ -61,7 +72,7 @@ const Login = ({ toggleModal, status }) => {
                 className='w-60 sm:w-72 text-center pb-5 font-semibold'
               >Help us become one of the safest place to buy and sell</p>
             </div>
-            <div className='flex flex-col items-center justify-center'>
+            <div className="flex h-full w-full flex-col items-center justify-center shrink-0">
               <img
                 src={love}
                 alt="Car Image 2"
@@ -72,7 +83,7 @@ const Login = ({ toggleModal, status }) => {
                 className='w-60 sm:w-72 text-center pb-5 font-semibold'
               >Close deals from the comfort of your home.</p>
             </div>
-            <div className='flex flex-col items-center justify-center'>
+            <div className="flex h-full w-full flex-col items-center justify-center shrink-0">
               <img
                 src={avatar}
                 alt="Car Image 3"
@@ -91,7 +102,11 @@ const Login = ({ toggleModal, status }) => {
         <ModalBody className='bg-white h-96 p-0 rounded-none' onClick={e => e.stopPropagation()}>
           <div className='p-6 pt-0'>
 
-            <div className='flex items-center justify-center rounded-md border-2 border-solid border-gray-300 p-5 relative h-8 cursor-pointer active:bg-teal-100'>
+            <div className="flex items-center cursor-pointer justify-start rounded-md border-2 border-solid border-black p-5 pl-4 relative h-8 mb-4">
+              <img className="w-6 mr-2" src={mobile} alt="" />
+              <p className="text-sm font-bold">Continue with phone</p>
+            </div>
+            <div className='flex items-center justify-center rounded-md border-2 border-solid border-gray-300 p-5 relative h-8 cursor-pointer active:bg-teal-100' onClick={handleClick}>
               <img
                 className='w-7 absolute left-2'
                 src={google}
@@ -113,7 +128,7 @@ const Login = ({ toggleModal, status }) => {
                 All your personal details are safe with us.
               </p>
               <p className='text-xs pt-5 text-center'>
-                If you continue, you are accepting
+                If you continue, you are accepting {' '}
                 <span className='text-blue-600'>
                   OLX Terms and Conditions and Privacy Policy
                 </span>
@@ -122,9 +137,9 @@ const Login = ({ toggleModal, status }) => {
 
           </div>
         </ModalBody>
-        <div>
+        {/* <div>
           <p>This is your Modal</p>
-        </div>
+        </div> */}
       </Modal>
     </div>
   );
