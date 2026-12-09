@@ -93,9 +93,9 @@ const Sell = ({ toggleModalSell, status, setItems }) => {
 
             setImage(null);
             const datas = await fetchFromFireStore();
-            console.log('Fetched data: ', datas)
+            console.log('Fetched data: ', datas);
             setItems(datas);
-            console.log('Items Updated')
+            console.log('Items Updated');
             toggleModalSell();
         } catch (error) {
             console.log(error);
@@ -140,7 +140,20 @@ const Sell = ({ toggleModalSell, status, setItems }) => {
                             <Input setInput={setTitle} placeHolder={'Title'} />
                             <Input setInput={setCategory} placeHolder={'Category'} />
                             <Input setInput={setPrice} placeHolder={'Price'} />
-                            <Input setInput={setDescription} placeHolder={'Description'} />
+                            {/* <Input setInput={setDescription} placeHolder={'Description'} /> */}
+                            <div className='pt-2 w-full relative'>
+                                <textarea
+                                    className='w-full border-2 border-black rounded-md p-3 pt-4 pb-2 focus:outline-none peer'
+                                    // value={description}
+                                    onChange={(e) => setDescription(e.target.value)}
+                                    rows={2}
+                                />
+                                <label
+                                    htmlFor="title"
+                                    className='absolute pl-1 pr-1 left-2.5 top-0 bg-white text-sm peer-focus:text-sm transition-all duration-200 peer-placeholder-shown:text-base peer-placeholder-shown:top-5'>
+                                    Description
+                                </label>
+                            </div>
 
                             <div className='pt-2 w-full relative'>
                                 {image ? (
