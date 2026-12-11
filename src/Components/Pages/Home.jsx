@@ -12,7 +12,10 @@ const Home = () => {
   const toggleModal = () => setModal(!openModal);
 
   const [openModalSell, setModalSell] = useState(false);
-  const toggleModalSell = () => setModalSell(!openModalSell);
+  // const toggleModalSell = () => setModalSell(!openModalSell);
+  const toggleModalSell = () => {
+    setModalSell(prev => !prev);
+  };
 
   const itemsCtx = ItemsContext();
 
@@ -26,15 +29,15 @@ const Home = () => {
   }, []);
 
   useEffect(() => {
-    console.log('Updated Items : ', itemsCtx.items)
-  }, [itemsCtx.items])
+    console.log('Updated Items : ', itemsCtx.items);
+  }, [itemsCtx.items]);
 
   return (
     <div>
       <Navbar toggleModal={toggleModal} toggleModalSell={toggleModalSell} />
       <Login toggleModal={toggleModal} status={openModal} />
       <Sell toggleModalSell={toggleModalSell} setItems={(itemsCtx).setItems} status={openModalSell} />
-      <Card items={(itemsCtx).items || []}/>
+      <Card items={(itemsCtx).items || []} />
     </div>
   );
 };
