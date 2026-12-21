@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth";
+import { getAuth, GoogleAuthProvider, signOut } from "firebase/auth";
 import { getStorage } from "firebase/storage";
 import { collection, getDocs, getFirestore } from "firebase/firestore";
 
@@ -37,10 +37,15 @@ const fetchFromFireStore = async () => {
     }
 };
 
+const logout = () => {
+    signOut(auth)
+}
+
 export {
     auth,
     provider,
     storage,
     fireStore,
-    fetchFromFireStore
+    fetchFromFireStore,
+    logout
 };

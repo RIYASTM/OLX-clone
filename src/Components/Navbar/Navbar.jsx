@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Navbar.css';
 import logo from '../../assets/symbol.png';
 import search from '../../assets/search1.svg';
@@ -6,12 +6,18 @@ import arrow from '../../assets/arrow-down.svg';
 import searchwt from '../../assets/search.svg';
 import addBtn from '../../assets/addButton.png';
 import { useAuthState } from 'react-firebase-hooks/auth';
-import { auth } from '../Firebase/Firebase';
+import { auth, logout } from '../Firebase/Firebase';
 
 
 const Navbar = ({ toggleModal, toggleModalSell }) => {
 
     const [user] = useAuthState(auth);
+    const [showLogout, setShowLogout] = useState(false);
+
+    const handleLogout = () => {
+        logout();
+        setShowLogout(false)
+    }
 
     return (
         <div>
@@ -58,7 +64,7 @@ const Navbar = ({ toggleModal, toggleModalSell }) => {
                 </div>
 
                 {/* <p  className='cursor-pointer' onClick={toggleModal}>Login {' '} </p> */}
-                <p
+                {/* <p
                     className="cursor-pointer"
                     onClick={() => {
                         console.log("Login clicked!");
@@ -68,26 +74,41 @@ const Navbar = ({ toggleModal, toggleModalSell }) => {
                     Login
                 </p>
                 <br />
-                <p onClick={toggleModalSell}>{' '}Sell</p>
+                <p onClick={toggleModalSell}>{' '}Sell</p> */}
 
 
-                {/* {!user ? (
-                    <p className='font-bold underline ml-5 cursor-pointer' onClick={toggleModal} style={{ color: '#002f34' }}>Login</p>
-                ) : (
-                    <div className='relative'>
-                        <p className='font-bold ml-5 cursor-pointer' style={{ color: '#002f34' }}>{user.displayName?.split(' ')[0]}</p>
-                    </div>
-                )} */}
-                {/* 
-                <img src={addBtn}   
-                 alt="" 
-                 onClick={() => {
-                     console.log('clicked')
-                     console.log('User: ', user)
-                     user ? toggleModalSell : toggleModal}
-                 }
-                 className='w-24 mx-1 sm:ml-5 shadow-xl rounded-full cursor-pointer'
-                 /> */}
+                <div className='relative'>
+                    {!user ? (
+                        <p className='font-bold underline ml-5 cursor-pointer' onClick={toggleModal} style={{ color: '#002f34' }}>Login</p>
+                    ) : (
+                        <div className="relative">
+                            <p
+                                className="font-bold ml-5 cursor-pointer"
+                                style={{ color: '#002f34' }}
+                                onClick={() => setShowLogout(!showLogout)}
+                            >
+                                {user.displayName?.split(' ')[0]}
+                            </p>
+
+                            {showLogout && (
+                                <p
+                                    className="logout absolute bg-white shadow-md rounded-md p-2 mt-2 cursor-pointer z-50"
+                                    onClick={handleLogout}
+                                >
+                                    Logout
+                                </p>
+                            )}
+                        </div>
+                    )}
+                </div>
+
+                <img src={addBtn}
+                    alt=""
+                    onClick={() => {
+                        user ? toggleModalSell() : toggleModal();
+                    }}
+                    className='w-24 mx-1 sm:ml-5 shadow-xl rounded-full cursor-pointer'
+                />
             </nav>
             <div className='w-full relative z-0 flex shadow-md p-2 pt-20 pl-10 sm:pl-44 md:pr-44 sub-lists'>
                 <ul className='list-none flex items-center justify-between w-full'>
