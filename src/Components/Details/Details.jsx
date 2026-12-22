@@ -31,7 +31,7 @@ const Details = () => {
                     <p className='p-1 pl-0 text-2xl font-bold'>{item?.price}</p>
                     <p className='p-1 pl-0 text-base'>{item?.category}</p>
                     <p className='p-1 pl-0 text-xl font-bold'>{item?.title}</p>
-                    <p className='p-1 pl-0 sm:pb-0 break-words text-ellipsis overflow-hidden w-full'>{item?.description}</p>
+                    <p className='p-1 pl-0 sm:pb-0 break-words whitespace-pre-line w-full'>{item?.description}</p>
                     <div className='w-full relative sm:relative md:absolute bottom-0 flex justify-between'>
                         <p className='p-1 pl-0 font-bold'>Seller : {item?.userName}</p>
                         <p className='p-1 pl-0 text-sm'>{item?.createdAt}</p>
